@@ -91,6 +91,11 @@ class InverseNormalizer(Normalizer):
             from nemo_text_processing.inverse_text_normalization.sv.verbalizers.verbalize_final import (
                 VerbalizeFinalFst,
             )
+        elif lang == 'tr':  # Turkish (Türkçe)
+            from nemo_text_processing.inverse_text_normalization.tr.taggers.tokenize_and_classify import ClassifyFst
+            from nemo_text_processing.inverse_text_normalization.tr.verbalizers.verbalize_final import (
+                VerbalizeFinalFst,
+            )
         elif lang == 'vi':  # Vietnamese (Tiếng Việt)
             from nemo_text_processing.inverse_text_normalization.vi.taggers.tokenize_and_classify import ClassifyFst
             from nemo_text_processing.inverse_text_normalization.vi.verbalizers.verbalize_final import (
@@ -200,6 +205,7 @@ def parse_args():
             'ru',
             'fr',
             'sv',
+            'tr',
             'vi',
             'ar',
             'es_en',

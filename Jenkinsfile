@@ -220,6 +220,11 @@ pipeline {
             sh 'CUDA_VISIBLE_DEVICES="" python nemo_text_processing/text_normalization/normalize.py --lang=tr --text="100" --cache_dir ${TR_TN_CACHE}'
           }
         }
+        stage('L0: TR ITN grammars') {
+          steps {
+            sh 'CUDA_VISIBLE_DEVICES="" python nemo_text_processing/inverse_text_normalization/inverse_normalize.py --lang=tr --text="yüz " --cache_dir ${TR_TN_CACHE}'
+          }
+        }
         stage('L0: IT TN grammars') {
           steps {
             sh 'CUDA_VISIBLE_DEVICES="" python nemo_text_processing/text_normalization/normalize.py --lang=it --text="122" --cache_dir ${IT_TN_CACHE}'
@@ -491,7 +496,7 @@ pipeline {
             sh 'CUDA_VISIBLE_DEVICES="" pytest tests/nemo_text_processing/ko/ -m "not pleasefixme" --cpu --tn_cache_dir ${KO_TN_CACHE}'
           }
         }
-        stage('L1: Run all TR TN tests (restore grammars from cache)') {
+        stage('L1: Run all TR TN/ITN tests (restore grammars from cache)') {
           steps {
             sh 'CUDA_VISIBLE_DEVICES="" pytest tests/nemo_text_processing/tr/ -m "not pleasefixme" --cpu --tn_cache_dir ${TR_TN_CACHE}'
           }
